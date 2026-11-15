@@ -1,0 +1,9 @@
+// Copy this file to wifi_config.h and fill in your credentials
+// DO NOT commit wifi_config.h to version control
+#ifndef WIFI_CONFIG_H
+#define WIFI_CONFIG_H
+#define WIFI_SSID "YOUR_HOTSPOT_NAME"
+#define WIFI_PASSWORD "YOUR_HOTSPOT_PASSWORD"
+#define BACKEND_HOST "10.173.18.232"
+#define BACKEND_PORT 3000
+#endif
