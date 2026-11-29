@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: hostel-guardian-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install --build-from-source
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: HOST
+        value: 0.0.0.0
+      - key: SIMULATE
+        value: false
+      - key: PIN_REQUIRED
+        value: false
+      - key: CONTROL_PIN
+        value: 1234
+      - key: HEARTBEAT_TIMEOUT_MS
+        value: 15000
+      - key: DB_PATH
+        value: ./hostel-guardian.db
