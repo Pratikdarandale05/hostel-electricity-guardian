@@ -21,3 +21,14 @@ services:
         value: 15000
       - key: DB_PATH
         value: ./hostel-guardian.db
+
+  - type: web
+    name: hostel-guardian-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

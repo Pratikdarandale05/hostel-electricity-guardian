@@ -1,13 +1,18 @@
 // Configuration for API and WebSocket
-const protocol = window.location.protocol === 'https:' ? 'https:' : 'http:';
-const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-const hostname = window.location.hostname || 'localhost';
+const isLocal =
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1';
 
-// Backend port is 3000
-const backendPort = '3000';
+const DEFAULT_PROD_HTTP = 'https://hostel-guardian-backend.onrender.com';
+const DEFAULT_PROD_WS = 'wss://hostel-guardian-backend.onrender.com';
 
-export const API_BASE = `${protocol}//${hostname}:${backendPort}/api`;
-export const WS_URL = `${wsProtocol}//${hostname}:${backendPort}`;
+export const API_BASE =
+  import.meta.env.VITE_API_BASE ||
+  (isLocal ? 'http://localhost:3000/api' : `${DEFAULT_PROD_HTTP}/api`);
+
+export const WS_URL =
+  import.meta.env.VITE_WS_URL ||
+  (isLocal ? 'ws://localhost:3000' : DEFAULT_PROD_WS);
 
 export const CONFIG = {
   REFRESH_INTERVAL: 2000,
