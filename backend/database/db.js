@@ -1,6 +1,11 @@
 'use strict';
 
-const { DatabaseSync } = require('node:sqlite');
+let Database;
+try {
+  Database = require('better-sqlite3');
+} catch {
+  Database = require('node:sqlite').DatabaseSync;
+}
 const path = require('path');
 const fs = require('fs');
 
@@ -12,7 +17,7 @@ let db;
 
 function getDb() {
   if (!db) {
-    db = new DatabaseSync(DB_PATH);
+    db = new Database(DB_PATH);
     db.exec('PRAGMA journal_mode = WAL;');
     db.exec('PRAGMA foreign_keys = ON;');
 

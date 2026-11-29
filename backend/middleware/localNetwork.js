@@ -33,6 +33,10 @@ function isLocalIp(ip) {
 }
 
 function localNetwork(req, res, next) {
+  if (process.env.NODE_ENV === 'production' || process.env.ALLOW_PUBLIC === 'true') {
+    return next();
+  }
+
   // Trust X-Forwarded-For only for the simulator posting to itself
   const forwarded = req.headers['x-forwarded-for'];
   const rawIp = req.socket.remoteAddress || '';

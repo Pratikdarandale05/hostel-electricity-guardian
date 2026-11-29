@@ -11,7 +11,7 @@
   "dependencies": {
     "express": "^4.18.2",
     "ws": "^8.16.0",
-    "better-sqlite3": "^9.4.3",
+    "better-sqlite3": "9.4.3",
     "dotenv": "^16.4.1",
     "cors": "^2.8.5",
     "helmet": "^7.1.0",
@@ -24,6 +24,6 @@
     "cross-env": "^7.0.3"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.0.0 <21.0.0"
   }
 }
